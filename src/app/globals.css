@@ -1,26 +1,274 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────
+   Chintan's Digital Universe — Design System
+   Neon-lit indigo night, purple ambience, glass
+   ───────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #0b0718;
+  --deep: #130b28;
+  --surface: #1b1038;
+  --ink: #efecfb;
+  --ink-dim: #a9a3ce;
+  --ink-faint: #6d6797;
+
+  --aurora-violet: #a855f7;
+  --aurora-cyan: #22d3ee;
+  --aurora-magenta: #e879f9;
+  --aurora-gold: #fbbf24;
+  --aurora-emerald: #34d399;
+
+  --glass: rgba(168, 85, 247, 0.07);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --glass-strong: rgba(19, 11, 40, 0.78);
+
+  --background: var(--void);
+  --foreground: var(--ink);
+}
+
+/* ── Option 2: Sky Islands (light daylight world) ──
+   Palette: primary #4F8BFF · accent #A855F7 · secondary #00D4FF */
+html[data-theme="sky"] {
+  --void: #eef4fb;
+  --deep: #dfe9f6;
+  --surface: #ffffff;
+  --ink: #1e2a44;
+  --ink-dim: #4d5d80;
+  --ink-faint: #8b9cbd;
+
+  --aurora-violet: #4f8bff;
+  --aurora-cyan: #0098c9;
+  --aurora-magenta: #a855f7;
+  --aurora-gold: #d97706;
+  --aurora-emerald: #059669;
+
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(30, 42, 68, 0.1);
+  --glass-strong: rgba(255, 255, 255, 0.8);
 }
 
 @theme inline {
+  --color-void: var(--void);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-aurora-violet: var(--aurora-violet);
+  --color-aurora-cyan: var(--aurora-cyan);
+  --color-aurora-magenta: var(--aurora-magenta);
+  --color-aurora-gold: var(--aurora-gold);
+  --color-aurora-emerald: var(--aurora-emerald);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Purple ambience — the room is lit by the city outside */
+  background:
+    radial-gradient(ellipse 70% 55% at 70% 30%, rgba(126, 58, 242, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(88, 28, 135, 0.22), transparent 65%),
+    radial-gradient(ellipse 80% 45% at 50% 100%, rgba(217, 70, 239, 0.08), transparent 60%),
+    linear-gradient(180deg, #0d0820 0%, var(--void) 55%, #0e0724 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+/* Sky world: sunlit atmosphere above the clouds */
+html[data-theme="sky"] body {
+  background:
+    radial-gradient(ellipse 60% 45% at 80% 0%, rgba(255, 244, 214, 0.75), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 20% 100%, rgba(255, 255, 255, 0.85), transparent 60%),
+    linear-gradient(180deg, #b7d4f0 0%, #d3e5f7 40%, #eef4fb 100%);
+  background-attachment: fixed;
+}
+
+html[data-theme="sky"] ::selection {
+  background: rgba(79, 70, 229, 0.2);
+  color: var(--ink);
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--aurora-violet), var(--aurora-cyan));
+  border-radius: 8px;
+  border: 2px solid var(--void);
+}
+
+/* ── Utility classes ────────────────────────── */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* Neon script text (Dream · Build · Repeat) */
+.neon-script {
+  font-family: var(--font-script), cursive;
+  color: #e9d5ff;
+  text-shadow:
+    0 0 6px rgba(216, 180, 254, 0.9),
+    0 0 18px rgba(168, 85, 247, 0.8),
+    0 0 42px rgba(147, 51, 234, 0.6);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--aurora-violet) 0%,
+    var(--aurora-magenta) 40%,
+    var(--aurora-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(100deg, var(--aurora-gold), var(--aurora-magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-violet {
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.3), 0 0 120px rgba(168, 85, 247, 0.1);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.22), 0 0 120px rgba(34, 211, 238, 0.07);
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Ambient floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Sky world: glass gets soft daylight shadows */
+html[data-theme="sky"] .glass {
+  box-shadow: 0 8px 32px rgba(30, 42, 68, 0.08);
+}
+html[data-theme="sky"] .glass-strong {
+  box-shadow: 0 12px 40px rgba(30, 42, 68, 0.12);
+}
+html[data-theme="sky"] .glow-violet {
+  box-shadow: 0 10px 36px rgba(79, 70, 229, 0.35);
+}
+html[data-theme="sky"] .neon-script {
+  color: #4f46e5;
+  text-shadow: 0 2px 18px rgba(79, 70, 229, 0.35);
+}
+
+/* Drifting clouds for the sky backdrop */
+@keyframes cloud-drift {
+  from { transform: translateX(-12%); }
+  to { transform: translateX(112vw); }
+}
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  filter: blur(18px);
+  animation: cloud-drift linear infinite;
+}
+
+/* City portal window twinkle */
+.portal-twinkle {
+  animation: portal-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes portal-twinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.15; }
+}
+
+/* Grain overlay for cinematic texture */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-shimmer {
+    animation: none;
+  }
 }

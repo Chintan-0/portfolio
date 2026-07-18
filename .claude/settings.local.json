@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Force chintans-universe | ForEach-Object { Move-Item $_.FullName . }; Remove-Item chintans-universe; Get-ChildItem -Force | Select-Object Name)",
+      "PowerShell(npm install three @react-three/fiber @react-three/drei framer-motion zustand)",
+      "PowerShell(npm install -D @types/three)",
+      "PowerShell(npm run build)",
+      "PowerShell(git ls-remote https://github.com/Chintan-0/portfolio.git)",
+      "PowerShell(git add -A)"
+    ]
+  }
+}
